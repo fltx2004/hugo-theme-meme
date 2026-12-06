@@ -1,3 +1,17 @@
+@use "sass:math";
+@use "../utils/functions";
+
+$postWidth: null !default;
+$lineHeight: null !default;
+$fontSize: null !default;
+$footnoteReturnLinkIcon: null !default;
+$duration: null !default;
+$enableAnchorAutoHide: null !default;
+$enableOverflowY: null !default;
+$maxHeight: null !default;
+$enableCopy: null !default;
+$enableCopyAutoHide: null !default;
+
 .single .main-inner {
     width: $postWidth;
 }
@@ -25,7 +39,7 @@
         text-decoration: underline;
         text-decoration-color: var(--color-contrast-low);
         &:hover {
-            text-decoration-color: alpha(var(--color-primary), 0.5);
+            text-decoration-color: functions.alpha(var(--color-primary), 0.5);
         }
     }
 }
@@ -90,7 +104,7 @@ blockquote {
     float: left;
     font-size: $fontSize * 3;
     margin-right: $lineHeight * $fontSize - $fontSize;
-    margin-top: $fontSize / $lineHeight;
+    margin-top: math.div($fontSize, $lineHeight);
     line-height: $lineHeight * $fontSize;
 }
 
@@ -136,7 +150,7 @@ ol, ul {
 
 @if ($footnoteReturnLinkIcon) {
     .footnote-icon {
-        fill: alpha(var(--color-contrast-high), 0.5);
+        fill: functions.alpha(var(--color-contrast-high), 0.5);
         transition: fill $duration;
         margin-bottom: 0.3em;
         &:hover {
@@ -161,7 +175,7 @@ ol, ul {
     }
     .anchor-link {
         opacity: var(--anchor-opacity);
-        transition: all ($duration / 2);
+        transition: all math.div($duration, 2);
     }
     .post {
         h1, h2, h3, h4, h5, h6, .anchor-link {
@@ -191,7 +205,7 @@ th, td {
     border: 1px solid var(--color-contrast-lower);
 }
 table > tbody > tr:nth-of-type(odd) {
-    background-color: alpha(var(--color-contrast-lower), 0.5);
+    background-color: functions.alpha(var(--color-contrast-lower), 0.5);
 }
 table > tbody > tr:hover {
     background-color: var(--color-contrast-lower);
@@ -205,8 +219,8 @@ dd {
 }
 
 code {
-    padding: ($fontSize / 8) ($fontSize / 4);
-    background-color: alpha(var(--color-contrast-lower), 0.5);
+    padding: math.div($fontSize, 8) math.div($fontSize, 4);
+    background-color: functions.alpha(var(--color-contrast-lower), 0.5);
     font-size: 80%;
 }
 pre {
@@ -217,7 +231,7 @@ pre {
     margin: 2rem 0;
     padding: 1em;
     line-height: 1.618;
-    background-color: alpha(var(--color-contrast-lower), 0.5);
+    background-color: functions.alpha(var(--color-contrast-lower), 0.5);
     code {
         background-color: unset;
         font-size: 0.8rem;
@@ -239,11 +253,11 @@ pre {
         border: 0;
         font-size: inherit;
         color: var(--color-bg);
-        background-color: alpha(var(--color-contrast-medium), 0.5);
+        background-color: functions.alpha(var(--color-contrast-medium), 0.5);
         transition: all $duration;
         cursor: pointer;
         &:hover {
-            background-color: alpha(var(--color-primary), 0.5);
+            background-color: functions.alpha(var(--color-primary), 0.5);
         }
     }
 

@@ -1,12 +1,14 @@
+@use "../utils/functions";
+
 .post-gitinfo {
     font-size: 70%;
     margin-top: 5rem;
     display: flex;
     justify-content: space-between;
-    color: alpha(var(--color-contrast-medium), 0.8);
+    color: functions.alpha(var(--color-contrast-medium), 0.8);
     overflow: auto hidden;
     a {
-        color: alpha(var(--color-contrast-medium), 0.8);
+        color: functions.alpha(var(--color-contrast-medium), 0.8);
         &:hover {
             color: var(--color-primary);
         }

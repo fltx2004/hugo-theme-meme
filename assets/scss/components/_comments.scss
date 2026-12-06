@@ -1,3 +1,7 @@
+@use "../utils/functions";
+
+$duration: null !default;
+
 .load-comments {
     margin-top: 5em;
     text-align: center;
@@ -11,6 +15,6 @@
     border-radius: 1em;
     transition: background-color $duration;
     &:hover {
-        background-color: alpha(var(--color-primary), 0.3);
+        background-color: functions.alpha(var(--color-primary), 0.3);
     }
 }

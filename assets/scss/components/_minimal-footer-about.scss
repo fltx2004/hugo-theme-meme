@@ -1,3 +1,5 @@
+@use "../utils/functions";
+
 .minimal-footer-about {
     font-size: 80%;
     margin-top: 5rem;
@@ -7,7 +9,7 @@
     line-height: 2;
     a {
         display: inline-block;
-        color: alpha(var(--color-contrast-medium), 0.9);
+        color: functions.alpha(var(--color-contrast-medium), 0.9);
         &:hover {
             color: var(--color-primary);
         }

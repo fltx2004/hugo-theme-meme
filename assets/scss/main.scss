@@ -1,499 +1,223 @@
-{{ with .Site.Params.fontSize | default 16 }}
-    $fontSize: {{ . }}px;
+// Hugo supplies the per-site settings. The module order preserves MemE's CSS cascade.
+{{ $p := .Site.Params }}
+@use "sass:math";
+@use "utils/mixins" with ($tabSize: {{ $p.tabSize | default 4 }});
+
+$fontSize: {{ $p.fontSize | default 16 }}px;
+$lineHeight: {{ $p.lineHeight | default 2 }};
+$postWidth: {{ $p.postWidth | default 42 }}em;
+$listWidth: {{ $p.listWidth | default 42 }}em;
+$duration: {{ $p.duration | default 0.5 }}s;
+$headerLayoutFlex: {{ eq $p.headerLayout "flex" }};
+$headerBackground: {{ $p.headerBackground | default "null" }};
+$enableOverflowY: {{ $p.enableOverflowY | default false }};
+$maxHeight: {{ $p.maxHeight | default 20 }}em;
+
+@use "base/base" with (
+    $fontSize: $fontSize,
+    $duration: $duration,
+    $headerLayoutFlex: $headerLayoutFlex,
+    $enableSmoothScroll: {{ $p.enableSmoothScroll | default false }}
+);
+{{ if $p.customizeScrollbar }}
+    @use "base/scrollbar";
 {{ end }}
-{{ with .Site.Params.tabSize | default 4 }}
-    $tabSize: {{ . }};
-{{ end }}
-{{ with .Site.Params.lineHeight | default 2 }}
-    $lineHeight: {{ . }};
-{{ end }}
-
-{{ with .Site.Params.postWidth | default 42 }}
-    $postWidth: {{ . }}em;
-{{ end }}
-{{ with .Site.Params.listWidth | default 42 }}
-    $listWidth: {{ . }}em;
-{{ end }}
-
-{{ with .Site.Params.duration | default 0.5 }}
-    $duration: {{ . }}s;
-{{ end }}
-
-{{ if eq .Site.Params.headerLayout "flex" }}
-    $headerLayoutFlex: true;
-{{ else }}
-    $headerLayoutFlex: false;
-{{ end }}
-
-{{ if .Site.Params.enableHeaderAutoHide }}
-    $enableHeaderAutoHide: true;
-{{ else }}
-    $enableHeaderAutoHide: false;
-{{ end }}
-
-{{ if .Site.Params.enableNavToggle }}
-    $enableNavToggle: true;
-
-    {{ with .Site.Params.navHeight | default "10em" }}
-        $navHeight: {{ . }};
-    {{ end }}
-{{ else }}
-    $enableNavToggle: false;
-{{ end }}
-
-{{ if .Site.Params.displayBackToTopOnMobile }}
-    $displayBackToTopOnMobile: true;
-{{ else }}
-    $displayBackToTopOnMobile: false;
-{{ end }}
-
-{{ if .Site.Params.enableOverflowY }}
-    $enableOverflowY: true;
-{{ else }}
-    $enableOverflowY: false;
-{{ end }}
-
-{{ with .Site.Params.maxHeight | default 20 }}
-    $maxHeight: {{ . }}em;
-{{ end }}
-
-{{ if .Site.Params.enableCopy }}
-    $enableCopy: true;
-{{ else }}
-    $enableCopy: false;
-{{ end }}
-
-{{ if .Site.Params.enableCopyAutoHide }}
-    $enableCopyAutoHide: true;
-{{ else }}
-    $enableCopyAutoHide: false;
-{{ end }}
-
-{{ if .Site.Params.enableSmoothScroll }}
-    $enableSmoothScroll: true;
-{{ else }}
-    $enableSmoothScroll: false;
-{{ end }}
-
-$baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
-
-
-// Utilities
-
-@import "utils/functions";
-@import "utils/mixins";
-
-
-// Base
-
-@import "base/base";
-
-{{ if .Site.Params.customizeScrollbar }}
-    @import "base/scrollbar";
-{{ end }}
-
 
 // Typography
-
-// Font Family
-
-{{ if .Site.Params.enableChinesePunctuationGlyphCorrection }}
-    {{ .Scratch.Set "glyph" "'glyph-correction', " }}
-{{ else }}
-    {{ .Scratch.Set "glyph" "" }}
+{{ $glyph := cond $p.enableChinesePunctuationGlyphCorrection "'glyph-correction', " "" }}
+@use "base/font-family" with (
+    $fontFamilySiteBrand: {{ with $p.fontFamilySiteBrand }}({{ $glyph }}{{ . }}){{ else }}null{{ end }},
+    $fontFamilyMenu: {{ with $p.fontFamilyMenu }}({{ $glyph }}{{ . }}){{ else }}null{{ end }},
+    $fontFamilyTitle: {{ with $p.fontFamilyTitle }}({{ $glyph }}{{ . }}){{ else }}null{{ end }},
+    $fontFamilyHeadings: {{ with $p.fontFamilyHeadings }}({{ $glyph }}{{ . }}){{ else }}null{{ end }},
+    $fontFamilyCode: {{ with $p.fontFamilyCode }}({{ $glyph }}{{ . }}){{ else }}null{{ end }},
+    $fontFamilyQuote: {{ with $p.fontFamilyQuote }}({{ $glyph }}{{ . }}){{ else }}null{{ end }},
+    $fontFamilyTOC: {{ with $p.fontFamilyTOC }}({{ $glyph }}{{ . }}){{ else }}null{{ end }},
+    $fontFamilyCaption: {{ with $p.fontFamilyCaption }}({{ $glyph }}{{ . }}){{ else }}null{{ end }},
+    $fontFamilyFooter: {{ with $p.fontFamilyFooter }}({{ $glyph }}{{ . }}){{ else }}null{{ end }},
+    $fontFamilyBody: {{ with $p.fontFamilyBody }}({{ $glyph }}{{ . }}){{ else }}null{{ end }}
+);
+{{ if $p.enableChinesePunctuationGlyphCorrection }}
+    @use "base/glyph-correction" with ($baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}");
 {{ end }}
-{{ $glyph := .Scratch.Get "glyph" }}
-
-{{ with .Site.Params.fontFamilySiteBrand }}
-    $fontFamilySiteBrand: {{ $glyph }}{{ . }};
+{{ if $p.enableEmphasisPoint }}
+    @use "base/emphasis-point";
 {{ end }}
-{{ with .Site.Params.fontFamilyMenu }}
-    $fontFamilyMenu: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyTitle }}
-    $fontFamilyTitle: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyHeadings }}
-    $fontFamilyHeadings: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyCode }}
-    $fontFamilyCode: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyQuote }}
-    $fontFamilyQuote: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyTOC }}
-    $fontFamilyTOC: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyCaption }}
-    $fontFamilyCaption: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyFooter }}
-    $fontFamilyFooter: {{ $glyph }}{{ . }};
-{{ end }}
-{{ with .Site.Params.fontFamilyBody }}
-    $fontFamilyBody: {{ $glyph }}{{ . }};
+{{ if $p.enableParagraphIndent }}
+    @use "base/indent";
 {{ end }}
 
-@import "base/font-family";
-
-// Chinese Punctuation Glyph Correction
-
-{{ if .Site.Params.enableChinesePunctuationGlyphCorrection }}
-    @import "base/glyph-correction";
-
-    // Magic adjustment for zh-cn
-    .drop-cap {
-        margin-top: 1rem !important;
-    }
+// Light and dark themes
+$defaultTheme: {{ if and $p.enableDarkMode (eq $p.defaultTheme "dark") }}dark{{ else }}light{{ end }};
+$enableHighlight: {{ $p.enableHighlight | default false }};
+{{ $light := split (replace ($p.primaryColorLight | default "220, 90%, 56%") "%" "") ", " }}
+@use "themes/light" with (
+    $primaryColorLightH: {{ index $light 0 | int }},
+    $primaryColorLightS: {{ index $light 1 | int }}%,
+    $primaryColorLightL: {{ index $light 2 | int }}%,
+    $enableHighlight: $enableHighlight,
+    $defaultTheme: $defaultTheme
+);
+{{ if $p.enableDarkMode }}
+    {{ $dark := split (replace ($p.primaryColorDark | default "201, 65%, 62%") "%" "") ", " }}
+    @use "themes/dark" with (
+        $primaryColorDarkH: {{ index $dark 0 | int }},
+        $primaryColorDarkS: {{ index $dark 1 | int }}%,
+        $primaryColorDarkL: {{ index $dark 2 | int }}%,
+        $enableHighlight: $enableHighlight,
+        $defaultTheme: $defaultTheme
+    );
+    @use "components/theme-switcher" with ($duration: $duration, $headerLayoutFlex: $headerLayoutFlex);
 {{ end }}
 
-// Emphasis Point
-
-{{ if .Site.Params.enableEmphasisPoint }}
-    @import "base/emphasis-point";
-{{ end }}
-
-// Paragraph Indents
-
-{{ if .Site.Params.enableParagraphIndent }}
-    @import "base/indent";
-{{ end }}
-
-
-// Themes
-
-// Light
-
-{{ with .Site.Params.primaryColorLight | default "220, 90%, 56%" }}
-    {{ $number := (split (replace . "%" "") ", ") }}
-    {{ range $index, $value := $number }}
-        {{ if eq $index 0 }}
-            $primaryColorLightH: {{ $value | int }};
+// Header and menu
+{{ if $p.enableHeader }}
+    @use "layout/header" with (
+        $headerLayoutFlex: $headerLayoutFlex,
+        $headerBackground: $headerBackground,
+        $duration: $duration,
+        $postWidth: $postWidth,
+        $listWidth: $listWidth,
+        $fontSize: $fontSize,
+        $enableHeaderAutoHide: {{ $p.enableHeaderAutoHide | default false }},
+        {{ if $p.siteBrandSVG }}
+            $siteBrandSVG: true,
+            $siteBrandSVGWidth: {{ $p.siteBrandSVGWidth }}px,
+            $siteBrandSVGHeight: {{ $p.siteBrandSVGHeight }}px,
+            $siteBrandSVGFill: {{ $p.siteBrandSVGFill }},
+        {{ else }}
+            $siteBrandSVG: false,
+            $siteBrandFontSize: {{ $p.siteBrandFontSize }}em,
+            $siteBrandFontColor: {{ $p.siteBrandFontColor }},
         {{ end }}
-        {{ if eq $index 1 }}
-            $primaryColorLightS: {{ $value | int }}%;
-        {{ end }}
-        {{ if eq $index 2 }}
-            $primaryColorLightL: {{ $value | int }}%;
-        {{ end }}
+    );
+    {{ if and (eq $p.headerLayout "flex") $p.enableNavToggle }}
+        @use "components/nav-toggle" with ($duration: $duration, $headerBackground: $headerBackground);
     {{ end }}
 {{ end }}
-
-{{ if and .Site.Params.enableDarkMode (eq .Site.Params.defaultTheme "dark") }}
-    $defaultTheme: dark;
-{{ else }}
-    $defaultTheme: light;
+{{ if or $p.enableMenu (eq $p.headerLayout "flex") }}
+    @use "layout/menu" with ($headerLayoutFlex: $headerLayoutFlex);
 {{ end }}
 
-{{ if .Site.Params.enableHighlight }}
-    $enableHighlight: true;
-{{ else }}
-    $enableHighlight: false;
+// List, post and footer
+@use "layout/list" with (
+    $listWidth: $listWidth,
+    $listDatePosition: {{ $p.listDatePosition | default "null" }},
+    $duration: $duration,
+    $fontSize: $fontSize
+);
+@use "layout/single" with (
+    $postWidth: $postWidth,
+    $lineHeight: $lineHeight,
+    $fontSize: $fontSize,
+    $duration: $duration,
+    $footnoteReturnLinkIcon: {{ if $p.footnoteReturnLinkIcon }}true{{ else }}false{{ end }},
+    $enableAnchorAutoHide: {{ $p.enableAnchorAutoHide | default false }},
+    $enableOverflowY: $enableOverflowY,
+    $maxHeight: $maxHeight,
+    $enableCopy: {{ $p.enableCopy | default false }},
+    $enableCopyAutoHide: {{ $p.enableCopyAutoHide | default false }}
+);
+{{ if $p.enableFooter }}
+    @use "layout/footer" with (
+        $iconColor: {{ $p.iconColor | default "null" }},
+        $iconAnimation: {{ $p.iconAnimation | default false }}
+    );
 {{ end }}
-
-@import "themes/light";
-
-// Dark Mode
-
-{{ if .Site.Params.enableDarkMode }}
-    {{ with .Site.Params.primaryColorDark | default "201, 65%, 62%" }}
-        {{ $number := (split (replace . "%" "") ", ") }}
-        {{ range $index, $value := $number }}
-            {{ if eq $index 0 }}
-                $primaryColorDarkH: {{ $value | int }};
-            {{ end }}
-            {{ if eq $index 1 }}
-                $primaryColorDarkS: {{ $value | int }}%;
-            {{ end }}
-            {{ if eq $index 2 }}
-                $primaryColorDarkL: {{ $value | int }}%;
-            {{ end }}
-        {{ end }}
-    {{ end }}
-
-    @import "themes/dark";
-    @import "components/theme-switcher";
-{{ end }}
-
-
-// Header
-
-{{ if .Site.Params.enableHeader }}
-    {{ with .Site.Params.headerBackground }}
-        $headerBackground: {{ . }};
-    {{ end }}
-
-    {{ if .Site.Params.siteBrandSVG }}
-        $siteBrandSVG: true;
-        $siteBrandSVGWidth: {{ .Site.Params.siteBrandSVGWidth }}px;
-        $siteBrandSVGHeight: {{ .Site.Params.siteBrandSVGHeight }}px;
-        $siteBrandSVGFill: {{ .Site.Params.siteBrandSVGFill }};
-    {{ else }}
-        $siteBrandSVG: false;
-        $siteBrandFontSize: {{ .Site.Params.siteBrandFontSize }}em;
-        $siteBrandFontColor: {{ .Site.Params.siteBrandFontColor }};
-    {{ end }}
-
-    @import 'layout/header';
-
-    {{ if and (eq .Site.Params.headerLayout "flex") .Site.Params.enableNavToggle }}
-        @import 'components/nav-toggle';
-    {{ end }}
-{{ end }}
-
-
-// Menu Bar
-
-{{ if or .Site.Params.enableMenu (eq .Site.Params.headerLayout "flex") }}
-    @import 'layout/menu';
-{{ end }}
-
-
-// List Page
-
-{{ if eq .Site.Params.listDatePosition "right" }}
-    $listDatePosition: right;
-{{ end }}
-{{ if eq .Site.Params.listDatePosition "left" }}
-    $listDatePosition: left;
-{{ end }}
-
-@import "layout/list";
-
-
-// Single Page
-
-{{ if .Site.Params.enableAnchorAutoHide }}
-    $enableAnchorAutoHide: true;
-{{ else }}
-    $enableAnchorAutoHide: false;
-{{ end }}
-
-{{ with .Site.Params.footnoteReturnLinkIcon }}
-    $footnoteReturnLinkIcon: true;
-{{ else }}
-    $footnoteReturnLinkIcon: false;
-{{ end }}
-
-@import "layout/single";
-
-
-// Footer
-
-{{ if .Site.Params.enableFooter }}
-    {{ with .Site.Params.iconColor }}
-        $iconColor: {{ . }};
-    {{ end }}
-
-    {{ if .Site.Params.iconAnimation }}
-        $iconAnimation: true;
-    {{ else }}
-        $iconAnimation: false;
-    {{ end }}
-
-    @import "layout/footer";
-{{ end }}
-
 
 // Components
-
-{{ if and hugo.IsMultilingual .Site.Params.enableLangToggle }}
-    @import "components/multilingual";
+{{ if and hugo.IsMultilingual $p.enableLangToggle }}
+    @use "components/multilingual" with ($headerLayoutFlex: $headerLayoutFlex);
+{{ end }}
+{{ if or $p.enablePostMeta $p.enablePostMetaInHome }}
+    @use "components/post-meta";
+{{ end }}
+{{ if $p.enablePostCopyright }}
+    @use "components/post-copyright";
+{{ end }}
+{{ if $p.enablePostUpdatedBadge }}
+    @use "components/updated-badge";
+{{ end }}
+{{ if $p.enablePostGitInfo }}
+    @use "components/post-gitinfo";
+{{ end }}
+{{ if $p.enablePostShare }}
+    @use "components/post-share" with (
+        $displayShareOnText: {{ $p.displayShareOnText | default false }},
+        $duration: $duration,
+        $shareOnFediverse: {{ or (in $p.postShareItems "mastodon") (in $p.postShareItems "fediverse") }},
+        $shareViaQRCode: {{ in $p.postShareItems "qrcode" }}
+    );
+{{ end }}
+{{ if $p.enableRelatedPosts }}
+    @use "components/related-posts";
+{{ end }}
+{{ if $p.enablePostTags }}
+    @use "components/post-tags";
+{{ end }}
+{{ if $p.enableMinimalFooter }}
+    @use "components/minimal-footer";
+{{ end }}
+{{ if $p.enableAboutPageMinimalFooter }}
+    @use "components/minimal-footer-about";
+{{ end }}
+{{ if $p.enablePostNav }}
+    @use "components/post-nav";
+{{ end }}
+{{ if $p.enableComments }}
+    @use "components/comments" with ($duration: $duration);
+{{ end }}
+{{ if $p.enableBackToTop }}
+    @use "components/back-to-top" with ($enableBackToTopAutoHide: {{ $p.enableBackToTopAutoHide | default false }});
+{{ end }}
+{{ if $p.enableHighlight }}
+    @use "components/highlight" with ($enableOverflowY: $enableOverflowY, $maxHeight: $maxHeight);
+{{ end }}
+{{ if $p.enableSocials }}
+    @use "components/socials" with ($duration: $duration);
 {{ end }}
 
-{{ if or .Site.Params.enablePostMeta .Site.Params.enablePostMetaInHome }}
-    @import "components/post-meta";
+// Page layouts
+{{ if eq $p.homeLayout "poetry" }}
+    @use "pages/home-poetry" with ($homeLinksPadding: {{ $p.homeLinksPadding }}em);
+{{ else if eq $p.homeLayout "footage" }}
+    {{ $poster := $p.homePoster | default "" }}
+    @use "pages/home-footage" with ($homePoster: url({{ if strings.HasPrefix $poster "." }}.{{ end }}{{ $poster }}));
+{{ else if eq $p.homeLayout "posts" }}
+    @use "pages/home-posts" with ($lineHeight: $lineHeight);
+{{ end }}
+{{ if $p.enableTree }}
+    @use "pages/tree-categories";
+{{ end }}
+{{ if $p.enableTagCloud }}
+    @use "pages/tag-cloud";
+{{ end }}
+{{ $fofPoster := $p.fofPoster | default "" }}
+@use "pages/404" as not-found with ($fofPoster: url({{ if strings.HasPrefix $fofPoster "." }}.{{ end }}{{ $fofPoster }}));
+
+// Third-party features
+{{ if $p.enableMediumZoom }}
+    @use "third-party/medium-zoom";
+{{ end }}
+{{ if and $p.enableFooter $p.displayBusuanziSiteUVAndPV (eq hugo.Environment "production") }}
+    @use "third-party/busuanzi";
+{{ end }}
+{{ $enableSearch := and (eq $p.headerLayout "flex") (or $p.enableLunrSearch $p.enableAlgoliaSearch) }}
+{{ if $enableSearch }}
+    @use "components/search" with ($duration: $duration);
 {{ end }}
 
-{{ if .Site.Params.enablePostCopyright }}
-    @import "components/post-copyright";
-{{ end }}
-
-{{ if .Site.Params.enablePostUpdatedBadge }}
-    @import "components/updated-badge";
-{{ end }}
-
-{{ if .Site.Params.enablePostGitInfo }}
-    @import "components/post-gitinfo";
-{{ end }}
-
-{{ if .Site.Params.enablePostShare }}
-    {{ if and .Site.Params.displayShareOnText }}
-        $displayShareOnText: true;
-    {{ else }}
-        $displayShareOnText: false;
-    {{ end }}
-
-    {{ if or (in .Site.Params.postShareItems "mastodon") (in .Site.Params.postShareItems "fediverse") }}
-        $shareOnFediverse: true;
-    {{ else }}
-        $shareOnFediverse: false;
-    {{ end }}
-
-    {{ if in .Site.Params.postShareItems "qrcode" }}
-        $shareViaQRCode: true;
-    {{ else }}
-        $shareViaQRCode: false;
-    {{ end }}
-
-    @import "components/post-share";
-{{ end }}
-
-{{ if .Site.Params.enableRelatedPosts }}
-    @import "components/related-posts";
-{{ end }}
-
-{{ if .Site.Params.enablePostTags }}
-    @import "components/post-tags";
-{{ end }}
-
-{{ if .Site.Params.enableMinimalFooter }}
-    @import "components/minimal-footer";
-{{ end }}
-
-{{ if .Site.Params.enableAboutPageMinimalFooter }}
-    @import "components/minimal-footer-about";
-{{ end }}
-
-{{ if .Site.Params.enablePostNav }}
-    @import "components/post-nav";
-{{ end }}
-
-{{ if .Site.Params.enableComments }}
-    @import "components/comments";
-{{ end }}
-
-{{ if .Site.Params.enableBackToTop }}
-    {{ if .Site.Params.enableBackToTopAutoHide }}
-        $enableBackToTopAutoHide: true;
-    {{ else }}
-        $enableBackToTopAutoHide: false;
-    {{ end }}
-
-    @import "components/back-to-top";
-{{ end }}
-
-{{ if .Site.Params.enableHighlight }}
-    @import "components/highlight";
-{{ end }}
-
-{{ if .Site.Params.enableSocials }}
-    @import "components/socials";
-{{ end }}
-
-
-// Homepage Layout
-
-{{ if eq .Site.Params.homeLayout "poetry" }}
-    $homeLinksPadding: {{ .Site.Params.homeLinksPadding }}em;
-
-    @import "pages/home-poetry";
-{{ end }}
-
-{{ if eq .Site.Params.homeLayout "footage" }}
-    // https://github.com/reuixiy/hugo-theme-meme/issues/51
-    {{ if strings.HasPrefix .Site.Params.homePoster "." }}
-        {{ $homePoster := printf `.%s` .Site.Params.homePoster }}
-        {{ .Scratch.Set "homePoster" $homePoster }}
-    {{ else }}
-        {{ .Scratch.Set "homePoster" .Site.Params.homePoster }}
-    {{ end }}
-    {{ $homePoster := .Scratch.Get "homePoster" }}
-
-    $homePoster: url({{ $homePoster }});
-
-    @import "pages/home-footage";
-{{ end }}
-
-{{ if eq .Site.Params.homeLayout "posts" }}
-    @import "pages/home-posts";
-{{ end }}
-
-
-// Categories Page
-
-{{ if .Site.Params.enableTree }}
-    @import "pages/tree-categories";
-{{ end }}
-
-
-// Tags Page
-
-{{ if .Site.Params.enableTagCloud }}
-    @import "pages/tag-cloud";
-{{ end }}
-
-
-// 404 Page
-
-// https://github.com/reuixiy/hugo-theme-meme/issues/51
-{{ if strings.HasPrefix .Site.Params.fofPoster "." }}
-    {{ $fofPoster := printf `.%s` .Site.Params.fofPoster }}
-    {{ .Scratch.Set "fofPoster" $fofPoster }}
-{{ else }}
-    {{ .Scratch.Set "fofPoster" .Site.Params.fofPoster }}
-{{ end }}
-{{ $fofPoster := .Scratch.Get "fofPoster" }}
-
-$fofPoster: url({{ $fofPoster }});
-
-@import "pages/404";
-
-
-// Third Party
-
-// Medium Zoom
-
-{{ if .Site.Params.enableMediumZoom }}
-    @import "third-party/medium-zoom";
-{{ end }}
-
-// Busuanzi Site UV And PV
-
-{{ if .Site.Params.enableFooter }}
-    {{ if and .Site.Params.displayBusuanziSiteUVAndPV (eq hugo.Environment "production") }}
-        @import "third-party/busuanzi";
-    {{ end }}
-{{ end }}
-
-// Lunr search
-
-{{ if and (eq .Site.Params.headerLayout "flex") (or .Site.Params.enableLunrSearch .Site.Params.enableAlgoliaSearch) }}
-    $enableSearch: true;
-    @import "components/search";
-{{ else }}
-    $enableSearch: false;
-{{ end }}
-
-
-// Responsive
-
-$greaterWidth: null;
-
-@if ($postWidth > $listWidth) {
-    $greaterWidth: $postWidth;
-} @else {
-    $greaterWidth: $listWidth;
-}
-
-@import "base/max-width";
-:root {
-    --max-width: #{$maxWidth};
-}
-@import "base/responsive";
-
-
-// Data Attributes
-
-@import "base/data-attributes";
-
-
-// @supports()
-
-@import "base/supports";
-
-
-// Custom
-
-@import "custom/custom";
+// Responsive styles and site customizations
+@use "base/max-width" with ($fontSize: $fontSize, $greaterWidth: math.max($postWidth, $listWidth));
+@use "base/responsive" with (
+    $maxWidth: max-width.$maxWidth,
+    $displayBackToTopOnMobile: {{ $p.displayBackToTopOnMobile | default false }},
+    $headerLayoutFlex: $headerLayoutFlex,
+    $enableNavToggle: {{ $p.enableNavToggle | default false }},
+    $navHeight: {{ $p.navHeight | default "10em" }},
+    $duration: $duration,
+    $enableSearch: {{ $enableSearch | default false }}
+);
+@use "base/data-attributes";
+@use "base/supports" with ($headerLayoutFlex: $headerLayoutFlex);
+@use "custom/custom";

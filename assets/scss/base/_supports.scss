@@ -1,3 +1,5 @@
+$headerLayoutFlex: null !default;
+
 @if ($headerLayoutFlex) {
     @supports not ((backdrop-filter: none) or (-webkit-backdrop-filter: none)) {
         .header-wrapper {

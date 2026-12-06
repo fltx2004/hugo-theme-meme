@@ -1,3 +1,11 @@
+@use "../utils/functions";
+@use "../utils/mixins";
+
+$enableSmoothScroll: null !default;
+$fontSize: null !default;
+$duration: null !default;
+$headerLayoutFlex: null !default;
+
 @if ($enableSmoothScroll) {
     html {
         scroll-behavior: smooth;
@@ -15,7 +23,7 @@ html, body {
 }
 
 body {
-    @include tabSize;
+    @include mixins.tabSize;
     color: var(--color-contrast-high);
     background-color: var(--color-bg);
     overflow-wrap: break-word;
@@ -93,5 +101,5 @@ a {
 }
 
 ::selection {
-    background-color: alpha(var(--color-primary), 0.3);
+    background-color: functions.alpha(var(--color-primary), 0.3);
 }

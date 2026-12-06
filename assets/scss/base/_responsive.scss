@@ -1,3 +1,11 @@
+$maxWidth: null !default;
+$displayBackToTopOnMobile: null !default;
+$headerLayoutFlex: null !default;
+$enableNavToggle: null !default;
+$duration: null !default;
+$navHeight: null !default;
+$enableSearch: null !default;
+
 @media (max-width: $maxWidth) {
     .main-inner {
         width: auto !important;

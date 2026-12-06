@@ -1,3 +1,5 @@
+$homePoster: null !default;
+
 .home {
     &::before {
         background-image: $homePoster;

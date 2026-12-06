@@ -1,7 +1,14 @@
+@use "sass:string";
+
+$tabSize: 4 !default;
+
 // https://codyhouse.co/blog/post/how-to-combine-sass-color-functions-and-css-variables
 
-@mixin defineColorHSL($color, $hue, $saturation, $lightness){
-    #{$color}: unquote("hsl(#{$hue}, #{$saturation}, #{$lightness})");#{$color}-h: #{$hue};#{$color}-s: #{$saturation};#{$color}-l: #{$lightness};
+@mixin defineColorHSL($color, $hue, $saturation, $lightness) {
+    #{$color}: string.unquote("hsl(#{$hue}, #{$saturation}, #{$lightness})");
+    #{$color}-h: #{$hue};
+    #{$color}-s: #{$saturation};
+    #{$color}-l: #{$lightness};
 }
 
 

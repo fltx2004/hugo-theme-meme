@@ -1,22 +1,33 @@
-@if variable-exists("fontFamilySiteBrand") {
+$fontFamilySiteBrand: null !default;
+$fontFamilyMenu: null !default;
+$fontFamilyTitle: null !default;
+$fontFamilyHeadings: null !default;
+$fontFamilyCode: null !default;
+$fontFamilyQuote: null !default;
+$fontFamilyTOC: null !default;
+$fontFamilyCaption: null !default;
+$fontFamilyFooter: null !default;
+$fontFamilyBody: null !default;
+
+@if $fontFamilySiteBrand != null {
     .site-brand {
         font-family: $fontFamilySiteBrand;
     }
 }
 
-@if variable-exists("fontFamilyMenu") {
+@if $fontFamilyMenu != null {
     .menu {
         font-family: $fontFamilyMenu;
     }
 }
 
-@if variable-exists("fontFamilyTitle") {
+@if $fontFamilyTitle != null {
     .list-title, .term-title, .list-year, .list-month, .post-title, .post-subtitle, .related-title, .post-nav, thead, dt {
         font-family: $fontFamilyTitle;
     }
 }
 
-@if variable-exists("fontFamilyHeadings") {
+@if $fontFamilyHeadings != null {
     .post-body {
         h1, h2, h3, h4, h5, h6 {
             font-family: $fontFamilyHeadings;
@@ -27,37 +38,37 @@
     }
 }
 
-@if variable-exists("fontFamilyCode") {
+@if $fontFamilyCode != null {
     code, pre, sup, .post-meta, .updated-badge, .post-gitinfo, .minimal-footer, .minimal-footer-about, .busuanzi-site-uv-and-pv, .copy-button {
         font-family: $fontFamilyCode;
     }
 }
 
-@if variable-exists("fontFamilyQuote") {
+@if $fontFamilyQuote != null {
     blockquote {
         font-family: $fontFamilyQuote;
     }
 }
 
-@if variable-exists("fontFamilyTOC") {
+@if $fontFamilyTOC != null {
     .contents {
         font-family: $fontFamilyTOC;
     }
 }
 
-@if variable-exists("fontFamilyCaption") {
+@if $fontFamilyCaption != null {
     .caption {
         font-family: $fontFamilyCaption;
     }
 }
 
-@if variable-exists("fontFamilyFooter") {
+@if $fontFamilyFooter != null {
     .footer {
         font-family: $fontFamilyFooter;
     }
 }
 
-@if variable-exists("fontFamilyBody") {
+@if $fontFamilyBody != null {
     body {
         font-family: $fontFamilyBody;
     }

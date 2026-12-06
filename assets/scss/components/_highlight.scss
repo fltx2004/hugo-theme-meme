@@ -1,3 +1,8 @@
+@use "../utils/functions";
+
+$enableOverflowY: null !default;
+$maxHeight: null !default;
+
 .highlight {
     font-size: 0.8rem;
     margin: 2rem 0;
@@ -26,7 +31,7 @@ span.lnt {
 
 .chroma {
     color: var(--color-contrast-high);
-    background-color: alpha(var(--color-contrast-lower), 0.5);
+    background-color: functions.alpha(var(--color-contrast-lower), 0.5);
 }
 
 @if ($enableOverflowY) {

@@ -1,1 +1,10 @@
-$maxWidth: $fontSize * (strip-unit($greaterWidth) + 5);
+@use "../utils/functions";
+
+$fontSize: null !default;
+$greaterWidth: null !default;
+
+$maxWidth: $fontSize * (functions.strip-unit($greaterWidth) + 5);
+
+:root {
+    --max-width: #{$maxWidth};
+}
