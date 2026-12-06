@@ -1,4 +1,4 @@
-{{- $summary := .Summary -}}
+{{- $summary := .Summary | plainify | safeHTML -}}
 {{/*
     2024-10-27 @reuixiy I found that Hugo now applies the same logic for CJK language,
     so we don’t need to add ellipsis additionally now.
